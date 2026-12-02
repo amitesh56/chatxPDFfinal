@@ -1,117 +1,60 @@
-# ChatXPDF – Chat with Your PDF Using AI
+# ChatXPDF – Chat with Your PDFs
 
-ChatXPDF is an AI-powered PDF question-answering application that allows users to interact with their PDF documents using natural language.
+ChatXPDF is an AI-powered PDF question-answering application built using Python, Streamlit, and LangChain. It allows users to upload PDF documents and ask questions about their content through a conversational interface.
 
-Instead of manually searching through lengthy documents, users can ask questions and receive relevant answers generated using Large Language Models (LLMs).
-
-The project uses **Retrieval-Augmented Generation (RAG)** to retrieve relevant information from PDF documents and provide context-aware responses.
+The application uses OpenAI embeddings and FAISS for semantic search, enabling users to retrieve relevant information from their uploaded documents and receive context-aware answers using an LLM.
 
 ## Features
 
-- Upload and process PDF documents.
+- Upload multiple PDF documents.
 - Extract text from PDF files.
 - Split extracted text into smaller chunks.
-- Ask questions about uploaded PDF documents.
-- Generate context-aware responses using OpenAI models.
-- Interactive web interface using Streamlit.
+- Generate vector embeddings using OpenAI Embeddings.
+- Perform similarity-based retrieval using FAISS.
+- Ask questions about uploaded documents.
+- Maintain conversational context using ConversationBufferMemory.
+- Generate answers using ChatOpenAI.
+- Interactive interface built with Streamlit.
 
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Python | Application development |
+| Python | Core programming language |
 | Streamlit | User interface |
-| LangChain | 
-| OpenAI API |
+| LangChain | LLM application orchestration |
 | PyPDF2 | PDF text extraction |
-| NumPy | 
-| Tokenization |
-| python-dotenv | Environment configuration |
+| OpenAI Embeddings | Text vectorization |
+| FAISS | Vector indexing and similarity search |
+| ChatOpenAI | AI-generated responses |
+| ConversationBufferMemory | Conversation history |
+| python-dotenv | Environment variable management |
 
-## System Architecture
+## How It Works
 
-The application follows a Retrieval-Augmented Generation (RAG) workflow.
+1. **PDF Upload:** Users upload one or more PDF documents through the Streamlit interface.
+2. **Text Extraction:** PyPDF2 extracts text from every page of the uploaded PDFs.
+3. **Text Chunking:** LangChain CharacterTextSplitter divides the extracted text into chunks of 1,000 characters with 200 characters of overlap.
+4. **Embedding Generation:** OpenAI Embeddings converts each text chunk into a numerical vector representation.
+5. **Vector Indexing:** FAISS creates an in-memory vector index from the generated embeddings.
+6. **Question Retrieval:** When a user asks a question, the retrieval chain searches for relevant document chunks.
+7. **Answer Generation:** ChatOpenAI uses the retrieved context and conversation history to generate an answer.
+8. **Conversation Management:** ConversationBufferMemory maintains the conversation history.
 
-### Document Processing
+## Installation
 
-1. User uploads a PDF document.
-2. Text is extracted from the PDF.
-3. Extracted text is divided into smaller chunks.
-
-
-## RAG Workflow
-
-```text
-          PDF Document
-                |
-                v
-         Text Extraction
-                |
-                v
-          Text Splitting
-                |
-                v
-       Generate Embeddings
-                |
-                v
-          FAISS Database
-                |
-                |
-       User Question
-                |
-                v
-       Question Embedding
-                |
-                v
-       Similarity Search
-                |
-                v
-        Relevant Chunks
-                |
-                v
-       OpenAI Language Model
-                |
-                v
-          Final Answer
-```
-
-## Installation and Setup
-
-### 1. Clone the repository
+Clone the repository:
 
 ```bash
 git clone https://github.com/amitesh56/chatxPDFfinal.git
-
 cd chatxPDFfinal
 ```
 
-### 2. Create a virtual environment
-
-```bash
-python -m venv venv
-```
-
-Activate it:
-
-Windows:
-
-```bash
-venv\Scripts\activate
-```
-
-Linux / macOS:
-
-```bash
-source venv/bin/activate
-```
-
-### 3. Install dependencies
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
-
-### 4. Configure environment variables
 
 Create a `.env` file in the project root:
 
@@ -119,43 +62,26 @@ Create a `.env` file in the project root:
 OPENAI_API_KEY=your_openai_api_key
 ```
 
-Never commit API keys or other sensitive credentials to GitHub.
-
-### 5. Run the application
-
-Run the Streamlit application using its actual entry-point filename:
+Run the application:
 
 ```bash
 streamlit run app.py
 ```
 
-Replace `app.py` if your application uses a different filename.
+Replace `app.py` with the actual Python entry-point filename if it differs.
 
-## Core Concepts Demonstrated
+## Project Architecture
 
-- Large Language Models (LLMs)
-- Retrieval-Augmented Generation (RAG)
-- Vector Embeddings
-- Semantic Search
-- Vector Databases
-- Document Processing
-- Prompt Engineering
-- Python Application Development
-- API Integration
+The application follows a Retrieval-Augmented Generation (RAG) approach.
 
-## Future Improvements
-
-- Support multiple PDF documents.
-- Maintain conversation history.
-- Add source references for generated answers.
-- Improve document retrieval accuracy.
-- Support additional document formats.
-- Deploy the application to a cloud platform.
+- Document processing: PDF extraction and text chunking.
+- Embedding generation: Convert text into vector representations.
+- Vector retrieval: Find relevant document chunks using FAISS.
+- Response generation: Generate answers using an LLM with retrieved context.
+- Conversation memory: Preserve chat context across questions.
 
 ## Author
 
-**Amitesh Yadav**
+Amitesh Yadav
 
-GitHub: [@amitesh56](https://github.com/amitesh56)
-
-Project: [ChatXPDF](https://github.com/amitesh56/chatxPDFfinal)
+GitHub: https://github.com/amitesh56
